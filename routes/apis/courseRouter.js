@@ -1,9 +1,17 @@
-import { Router } from 'express';
+import express from 'express'
 
-export default (() => {
-    const router = Router();
+import ListCourseController from '../../app/Controllers/CourseApi/ListCourseController.js'
+import GetCourseController from '../../app/Controllers/CourseApi/GetCourseController.js'
+import CreateCourseController from '../../app/Controllers/CourseApi/CreateCourseController.js'
+import UpdateCourseController from '../../app/Controllers/CourseApi/UpdateCourseController.js'
+import DeleteCourseController from '../../app/Controllers/CourseApi/DeleteCourseController.js'
 
-    /** TF 11 */
+const router = express.Router()
 
-    return router;
-})();
+router.get('/courses', ListCourseController.handle)
+router.post('/courses', CreateCourseController.handle)
+router.get('/courses/:id', GetCourseController.handle)
+router.put('/courses/:id', UpdateCourseController.handle)
+router.delete('/courses/:id', DeleteCourseController.handle)
+
+export default router
